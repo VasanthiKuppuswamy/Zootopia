@@ -55,7 +55,7 @@ def filter_and_generate_html(animals_data):
     for animal in animals_data:
         name = animal.get('name', 'Unknown')
         diet = animal.get('characteristics', {}).get('diet', 'Unknown')
-        location = ' '.join(animal.get('locations', [])) if 'locations' in animal else 'Unknown'
+        location = ' '.join(animal.get('locations', [])[0]) if 'locations' in animal else 'Unknown'
         animal_type = animal.get('characteristics', {}).get('type', 'Unknown')
         skin_type = animal.get('characteristics', {}).get('skin_type')
 
@@ -63,7 +63,7 @@ def filter_and_generate_html(animals_data):
         if selected_skin_type == "Other":
             if skin_type is not None:
                 continue
-            print(animal)
+
         elif skin_type != selected_skin_type:
             continue
 
